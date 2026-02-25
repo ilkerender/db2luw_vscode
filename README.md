@@ -60,13 +60,13 @@ If you encounter a **code signature error** on macOS (especially with Apple Sili
 
 1. **Rebuild the native module locally:**
    ```bash
-   cd ~/.bobide/extensions/ilkerender.db2-luw-client-*/
+   cd ~/.vscode/extensions/ilkerender.db2-luw-client-*/
    npm rebuild ibm_db
    ```
 
 2. **Clean reinstall:**
    ```bash
-   cd ~/.bobide/extensions/ilkerender.db2-luw-client-*/
+   cd ~/.vscode/extensions/ilkerender.db2-luw-client-*/
    rm -rf node_modules
    npm install
    ```

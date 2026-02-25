@@ -27,10 +27,10 @@ function getIbmDb(): any {
           `This is a known issue with the ibm_db native module on macOS.\n\n` +
           `Solutions (try in order):\n\n` +
           `1. Rebuild the module locally:\n` +
-          `   cd ~/.bobide/extensions/ilkerender.db2-luw-client-*/\n` +
+          `   cd ~/.vscode/extensions/ilkerender.db2-luw-client-*/\n` +
           `   npm rebuild ibm_db\n\n` +
           `2. Clear and reinstall:\n` +
-          `   cd ~/.bobide/extensions/ilkerender.db2-luw-client-*/\n` +
+          `   cd ~/.vscode/extensions/ilkerender.db2-luw-client-*/\n` +
           `   rm -rf node_modules\n` +
           `   npm install\n\n` +
           `3. If using Apple Silicon (M1/M2/M3), ensure Rosetta is installed:\n` +
