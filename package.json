@@ -1,0 +1,272 @@
+{
+  "name": "db2-luw-client",
+  "displayName": "db2 luw client",
+  "description": "A lightweight Db2 LUW client for executing queries directly from VS Code",
+  "version": "1.0.0",
+  "publisher": "ilkerender",
+  "author": {
+    "name": "Ilker Ender",
+    "url": "https://github.com/ilkerender"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ilkerender/db2luw_vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ilkerender/db2luw_vscode/issues"
+  },
+  "homepage": "https://github.com/ilkerender/db2luw_vscode#readme",
+  "keywords": [
+    "db2",
+    "database",
+    "sql",
+    "ibm",
+    "luw",
+    "query",
+    "client"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:sql",
+    "onView:db2Explorer"
+  ],
+  "main": "./out/extension.js",
+  "icon": "resources/db2-icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "db2.addConnection",
+        "title": "Db2: Add Connection",
+        "icon": "$(add)"
+      },
+      {
+        "command": "db2.editConnection",
+        "title": "Db2: Edit Connection",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "db2.removeConnection",
+        "title": "Db2: Remove Connection",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "db2.connect",
+        "title": "Db2: Connect",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "db2.disconnect",
+        "title": "Db2: Disconnect",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "db2.executeQuery",
+        "title": "Db2: Execute Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "db2.executeSelection",
+        "title": "Db2: Execute Selected Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "db2.refreshExplorer",
+        "title": "Db2: Refresh Explorer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "db2.newQuery",
+        "title": "Db2: New Query Window",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "db2.showTableData",
+        "title": "Db2: Show Table Data (Top 100)",
+        "icon": "$(table)"
+      },
+      {
+        "command": "db2.generateInsert",
+        "title": "Db2: Generate INSERT Template"
+      },
+      {
+        "command": "db2.generateUpdate",
+        "title": "Db2: Generate UPDATE Template"
+      },
+      {
+        "command": "db2.generateDelete",
+        "title": "Db2: Generate DELETE Template"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "db2Explorer",
+          "title": "Db2",
+          "icon": "$(database)"
+        }
+      ]
+    },
+    "views": {
+      "db2Explorer": [
+        {
+          "id": "db2Connections",
+          "name": "Connections"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "db2.addConnection",
+          "when": "view == db2Connections",
+          "group": "navigation@1"
+        },
+        {
+          "command": "db2.refreshExplorer",
+          "when": "view == db2Connections",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "db2.connect",
+          "when": "view == db2Connections && viewItem == connection-disconnected",
+          "group": "inline@1"
+        },
+        {
+          "command": "db2.disconnect",
+          "when": "view == db2Connections && viewItem == connection-connected",
+          "group": "inline@1"
+        },
+        {
+          "command": "db2.connect",
+          "when": "view == db2Connections && viewItem == connection-disconnected",
+          "group": "connection@1"
+        },
+        {
+          "command": "db2.disconnect",
+          "when": "view == db2Connections && viewItem == connection-connected",
+          "group": "connection@1"
+        },
+        {
+          "command": "db2.editConnection",
+          "when": "view == db2Connections && viewItem =~ /^connection/",
+          "group": "connection@2"
+        },
+        {
+          "command": "db2.removeConnection",
+          "when": "view == db2Connections && viewItem =~ /^connection/",
+          "group": "connection@3"
+        },
+        {
+          "command": "db2.newQuery",
+          "when": "view == db2Connections && viewItem == connection-connected",
+          "group": "inline@2"
+        },
+        {
+          "command": "db2.showTableData",
+          "when": "view == db2Connections && viewItem == table",
+          "group": "inline@1"
+        },
+        {
+          "command": "db2.generateInsert",
+          "when": "view == db2Connections && viewItem == table",
+          "group": "crud@1"
+        },
+        {
+          "command": "db2.generateUpdate",
+          "when": "view == db2Connections && viewItem == table",
+          "group": "crud@2"
+        },
+        {
+          "command": "db2.generateDelete",
+          "when": "view == db2Connections && viewItem == table",
+          "group": "crud@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "db2.executeQuery",
+          "when": "resourceLangId == sql",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "db2.executeSelection",
+          "when": "editorHasSelection && resourceLangId == sql",
+          "group": "db2@1"
+        },
+        {
+          "command": "db2.executeQuery",
+          "when": "resourceLangId == sql",
+          "group": "db2@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "db2.executeQuery",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus && resourceLangId == sql"
+      },
+      {
+        "command": "db2.executeSelection",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorTextFocus && editorHasSelection && resourceLangId == sql"
+      }
+    ],
+    "configuration": {
+      "title": "Db2 LUW Client",
+      "properties": {
+        "db2.maxRows": {
+          "type": "number",
+          "default": 1000,
+          "description": "Maximum number of rows to fetch in query results"
+        },
+        "db2.queryTimeout": {
+          "type": "number",
+          "default": 30,
+          "description": "Query timeout in seconds"
+        },
+        "db2.autoCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-commit mode for query execution"
+        },
+        "db2.showExecutionTime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show query execution time in results"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "ibm_db": "^3.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}
